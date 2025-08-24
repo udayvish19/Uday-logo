@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Uday Vishwakarma — Journey in Progress</title>
+  <meta name="description" content="Personal logo page for Uday Vishwakarma — Journey in Progress." />
+  <!-- Social preview -->
+  <meta property="og:title" content="Uday Vishwakarma — Journey in Progress" />
+  <meta property="og:description" content="Personal logo & contact page" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://dummyimage.com/1200x630/000/fff.png&text=Uday+Vishwakarma" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root{
+      --bg:#0b0b0f; /* dark */
+      --fg:#e9e9ee;
+      --muted:#a6a7ad;
+      --card:#12121a;
+      --accent:#ffffff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,Segoe UI Emoji;
+      background:radial-gradient(1200px 800px at 70% -10%, #1b1b28 0%, #0b0b0f 55%, #08080c 100%);
+      color:var(--fg); display:flex; align-items:center; justify-content:center; padding:24px;
+    }
+    .card{
+      width:min(960px, 92vw); background:linear-gradient(0deg, rgba(255,255,255,0.02), rgba(255,255,255,0.02)) , var(--card);
+      border:1px solid rgba(255,255,255,0.06); border-radius:28px; padding:28px 28px 24px; box-shadow:0 20px 60px rgba(0,0,0,.35);
+    }
+    header{display:flex; align-items:center; gap:20px; justify-content:space-between;}
+    .brand{display:flex; align-items:center; gap:18px}
+    .title{line-height:1.1}
+    .title h1{margin:0; font-size:clamp(26px, 3.6vw, 44px); letter-spacing:.4px}
+    .title p{margin:6px 0 0; color:var(--muted); font-size:clamp(12px, 1.8vw, 16px)}
+    .actions{display:flex; gap:10px; flex-wrap:wrap}
+    button, a.button{
+      appearance:none; border:1px solid rgba(255,255,255,.14); background:#181821; color:var(--fg);
+      padding:10px 14px; border-radius:14px; cursor:pointer; font-weight:600; letter-spacing:.2px;
+    }
+    button:hover, a.button:hover{transform:translateY(-1px); box-shadow:0 10px 18px rgba(0,0,0,.18)}
+    .hero{display:grid; grid-template-columns:1fr; gap:22px; margin-top:22px}
+    .frame{background:#0e0e14; border:1px solid rgba(255,255,255,.06); border-radius:24px; padding:28px; display:flex; align-items:center; justify-content:center}
+    .credits{margin-top:18px; color:var(--muted); font-size:13px; text-align:center}
+    /* light mode */
+    .light body{background:#fbfbfd}
+    .light .card{background:#ffffff; border-color:#e9e9ef}
+    @media (prefers-color-scheme: light){:root{--bg:#ffffff; --fg:#0e0f12; --muted:#5a5b66; --card:#fff; --accent:#000}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <header>
+      <div class="brand">
+        <!-- Inline SVG LOGO -->
+        <svg id="uvLogo" width="72" height="72" viewBox="0 0 280 280" aria-label="UV logo" role="img">
+          <defs>
+            <linearGradient id="uvGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ff355d"/>
+              <stop offset="50%" stop-color="#8b3bd6"/>
+              <stop offset="100%" stop-color="#2da3ff"/>
+            </linearGradient>
+            <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <!-- U stroke -->
+          <path d="M60,40 C60,140 60,200 120,200 C180,200 180,140 180,40" fill="none" stroke="url(#uvGrad)" stroke-width="28" stroke-linecap="round"/>
+          <!-- V stroke with arrow -->
+          <path d="M150,40 L220,200 L250,120" fill="none" stroke="url(#uvGrad)" stroke-width="28" stroke-linecap="round"/>
+          <polygon points="248,72 270,120 226,120" fill="url(#uvGrad)" filter="url(#softGlow)"/>
+        </svg>
+        <div class="title">
+          <h1>Uday Vishwakarma</h1>
+          <p>Journey in Progress</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="downloadPngBtn" title="Download PNG">Download PNG</button>
+        <button id="downloadSvgBtn" title="Download SVG">Download SVG</button>
+        <button id="toggleBgBtn" title="Toggle light/dark">Toggle Background</button>
+        <button id="shareBtn" title="Copy page link">Share Link</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="frame">
+        <!-- Large centered mark for preview/profile crops -->
+        <svg id="logoPreview" viewBox="0 0 600 400" width="100%" height="100%" role="img" aria-label="Uday Vishwakarma Logo">
+          <defs>
+            <linearGradient id="uvGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ff355d"/>
+              <stop offset="50%" stop-color="#8b3bd6"/>
+              <stop offset="100%" stop-color="#2da3ff"/>
+            </linearGradient>
+            <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feOffset dy="6"/><feGaussianBlur stdDeviation="10" result="b"/>
+              <feBlend in="SourceGraphic" in2="b" mode="normal"/>
+            </filter>
+          </defs>
+          <g transform="translate(60,10)">
+            <!-- Symbol -->
+            <path d="M60,40 C60,180 60,300 150,300 C240,300 240,180 240,40" fill="none" stroke="url(#uvGrad2)" stroke-width="36" stroke-linecap="round"/>
+            <path d="M210,40 L330,300 L380,180" fill="none" stroke="url(#uvGrad2)" stroke-width="36" stroke-linecap="round"/>
+            <polygon points="376,90 420,180 340,180" fill="url(#uvGrad2)"/>
+            <!-- Text -->
+            <text x="90" y="360" fill="white" font-size="44" font-weight="800" letter-spacing="1" font-family="Inter, system-ui, Segoe UI, Arial">UDAY VISHWAKARMA</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <p class="credits">© <span id="yr"></span> Uday Vishwakarma • Use the buttons above to download SVG/PNG versions or share this page.</p>
+  </div>
+
+  <script>
+    const yr=document.getElementById('yr'); yr.textContent=new Date().getFullYear();
+
+    // Toggle light/dark background of preview frame
+    document.getElementById('toggleBgBtn').addEventListener('click',()=>{
+      document.body.style.background =
+       getComputedStyle(document.body).backgroundImage.includes('radial-gradient')
+        ? '#ffffff' : 'radial-gradient(1200px 800px at 70% -10%, #1b1b28 0%, #0b0b0f 55%, #08080c 100%)';
+      document.body.style.color = document.body.style.background === '#ffffff' ? '#0e0f12' : '#e9e9ee';
+    });
+
+    // Serialize an SVG element to an SVG file string
+    function svgToString(svgEl){
+      const clone = svgEl.cloneNode(true);
+      const serializer = new XMLSerializer();
+      let src = serializer.serializeToString(clone);
+      // add XML declaration
+      if(!src.startsWith('<?xml')){
+        src = '<?xml version="1.0" encoding="UTF-8"?>\n' + src;
+      }
+      return src;
+    }
+
+    // Download helpers
+    function download(filename, blob){
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(blob); a.download=filename; a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+    }
+
+    // Download SVG
+    document.getElementById('downloadSvgBtn').addEventListener('click',()=>{
+      const svg=document.getElementById('logoPreview');
+      const svgText=svgToString(svg);
+      download('uday-vishwakarma-logo.svg', new Blob([svgText], {type:'image/svg+xml'}));
+    });
+
+    // Download PNG (rasterize SVG onto canvas)
+    document.getElementById('downloadPngBtn').addEventListener('click',()=>{
+      const svg=document.getElementById('logoPreview');
+      const svgText=svgToString(svg);
+      const svgBlob=new Blob([svgText], {type:'image/svg+xml;charset=utf-8'});
+      const url=URL.createObjectURL(svgBlob);
+      const img=new Image();
+      img.onload=function(){
+        const scale=2.5; // increase for higher-res export
+        const canvas=document.createElement('canvas');
+        const vb=svg.viewBox.baseVal; canvas.width=vb.width*scale; canvas.height=vb.height*scale;
+        const ctx=canvas.getContext('2d');
+        ctx.fillStyle='#000'; ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        canvas.toBlob(b=>download('uday-vishwakarma-logo.png', b), 'image/png');
+        URL.revokeObjectURL(url);
+      };
+      img.src=url;
+    });
+
+    // Share / copy link
+    document.getElementById('shareBtn').addEventListener('click', async ()=>{
+      const url = window.location.href;
+      try{
+        if(navigator.share){
+          await navigator.share({title:document.title, text:'My personal logo', url});
+        } else if(navigator.clipboard){
+          await navigator.clipboard.writeText(url);
+          alert('Link copied to clipboard: '+url);
+        } else {
+          prompt('Copy this URL:', url);
+        }
+      }catch(e){ console.log(e); }
+    });
+  </script>
+</body>
+</html>
